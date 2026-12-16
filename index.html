@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F2A5C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Vendas de usados · Smart Soluções</title>
+<style>
+:root{--b:#1F4E9C;--n:#0F2A5C;--l:#EEF3FB;--ln:#C9D6EE;--g:#5B6577;--ok:#1B7F4B;--warn:#8A5A00;--red:#B42318;--tx:#16203A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.bar{flex:none;height:56px;background:var(--n);display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#fff;position:sticky;top:0;z-index:5}
+.bar b{font-size:15px}.bar span{font-size:13px;font-weight:500;color:var(--ln)}
+.bar button{background:none;border:0;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:8px 0;min-height:44px}
+.pg{padding:16px 20px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+h1{margin:0;font-size:22px;line-height:28px}
+p{margin:0}.sub{font-size:14px;line-height:20px;color:var(--g)}
+.steps{padding:14px 20px 0;display:flex;flex-direction:column;gap:8px}
+.seg{display:flex;gap:6px}.seg i{flex:1;height:4px;border-radius:2px;background:var(--ln)}.seg i.on{background:var(--b)}
+.steps small{font-size:13px;color:var(--g);font-weight:500}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+input[type=text],input[type=password],input[type=search],input[type=tel],select{width:100%;height:52px;border:2px solid var(--ln);border-radius:12px;padding:0 14px;font:inherit;font-size:17px;color:var(--tx);background:#fff}
+select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235B6577' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
+input:focus,select:focus{outline:3px solid #9DB8E8;border-color:var(--b)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;width:100%;border-radius:12px;border:2px solid var(--b);background:var(--b);color:#fff;font:inherit;font-size:16px;font-weight:600;padding:0 16px}
+.btn.sec{background:#fff;color:var(--b)}.btn.red{background:#FF5A4D;border-color:#FF5A4D;color:#0A1226}
+.btn:disabled{opacity:.45}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:0 0 calc(25% - 6px);min-height:44px;border:2px solid var(--ln);border-radius:10px;background:#fff;color:var(--tx);font:inherit;font-size:13px;font-weight:600;line-height:16px;padding:0 4px}
+.chip.f{flex:1 1 0}.chip.w{flex:1 1 30%;font-size:14px}.chip.nm{min-height:52px;font-size:16px;border-radius:12px;flex:none;width:100%}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.card{display:flex;align-items:center;gap:12px;min-height:64px;border:2px solid var(--ln);border-radius:12px;padding:10px 14px;background:#fff;text-align:left;font:inherit;width:100%;color:var(--tx)}
+.card.on{border-color:var(--b);background:var(--l)}
+.card .dot{flex:none;width:20px;height:20px;border-radius:10px;border:2px solid #8A97B5}
+.card.on .dot{background:var(--b);border-color:var(--b)}
+.card b{display:block;font-size:16px}.card span{font-size:13px;color:var(--g)}
+.okmsg{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ok)}
+.badmsg{font-size:14px;font-weight:600;color:var(--red)}
+.box{border:2px solid var(--ln);border-radius:12px;padding:4px 14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0}.row span:first-child{color:var(--g)}.row span:last-child{font-weight:600;text-align:right;word-break:break-word}
+.tile{position:relative;min-height:104px;border:2px solid var(--warn);border-radius:12px;background:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font:inherit;color:var(--tx);overflow:hidden}
+.tile.done{border-color:var(--ln);background:var(--l)}
+.tile b{font-size:15px;line-height:20px;max-width:70%}.tile em{font-style:normal;font-size:13px;font-weight:600;color:var(--warn)}.tile.done em{color:var(--ok)}
+.tile img{position:absolute;right:8px;top:8px;width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--ln)}
+.paper{position:relative;aspect-ratio:4/5;border:2px dashed var(--warn);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 10px;font:inherit;color:var(--warn);font-size:14px;font-weight:600;overflow:hidden}
+.paper.done{border:2px solid var(--ok);color:var(--ok)}
+.paper img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.paper span{position:relative;background:rgba(255,255,255,.92);padding:3px 8px;border-radius:6px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;line-height:19px}.chk input{width:22px;height:22px;flex:none;accent-color:var(--b)}
+.list{display:flex;flex-direction:column;gap:9px}
+.it{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}.it input{width:20px;height:20px;accent-color:var(--b)}
+.prog{height:10px;border-radius:5px;background:var(--ln);overflow:hidden}.prog i{display:block;height:100%;background:var(--b);width:0}
+.dark{background:#0A1226;color:#fff}.dark .sub{color:#B8C4DE}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sp{flex:1}
+#fila{position:sticky;top:56px;z-index:4;font-size:13px;font-weight:600;padding:8px 20px;background:var(--l);color:var(--b);display:none;gap:10px;align-items:center;justify-content:space-between;border:0;width:100%;font-family:inherit;text-align:left}
+#fila.on{display:flex}#fila.ok{background:#E3F4EA;color:var(--ok)}#fila.at{background:#FFF2CC;color:var(--warn)}
+#fila .p{flex:1;height:6px;background:#fff;border-radius:3px;overflow:hidden}#fila .p i{display:block;height:100%;background:var(--b);width:0}
+.toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:448px;margin:0 auto;background:#16203A;color:#fff;padding:14px 16px;border-radius:12px;font-size:15px;font-weight:600;z-index:20}
+.ov{position:fixed;inset:0;background:rgba(10,18,38,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.ov>div{background:#fff;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:20px;display:flex;flex-direction:column;gap:12px;max-height:80vh;overflow:auto}
+a.btn{text-decoration:none}
+</style>
+</head>
+<body>
+<button id="fila" type="button"></button>
+<div id="app"></div>
+<script>
+(function () {
+'use strict';
+const API = 'https://script.google.com/macros/s/AKfycbwqSJ2-Zz2ywF4kLN5s24h04qq9cVY79pACqeRFiHPBAR8xAy3KoOOobkq8jVtz6LSzDw/exec';
+const CHUNK = 8388608; /* 8 MB, múltiplo de 256 KB */
+const VENDEDORES = ['Naide', 'Arlene', 'Natan', 'Ronilton', 'Rilary'];
+const VIDEO_ITENS = ['Frente, tela ligada', 'Traseira e câmeras', 'Laterais e botões', 'Ajustes, Geral, Sobre', 'Operadora: Sem restrições', 'Sem conta Apple', 'Tela branca'];
+const FOTOS = [['foto-frente', 'Frente'], ['foto-traseira', 'Traseira'], ['foto-lateral-esquerda', 'Lateral esquerda'], ['foto-lateral-direita', 'Lateral direita'], ['foto-topo-e-base', 'Topo e base'], ['foto-cameras-traseiras', 'Câmeras traseiras'], ['foto-tela-sobre-imei', 'Tela Sobre (IMEI)'], ['foto-operadora-e-conta', 'Operadora e conta']];
+const ORIGINAIS = ['Tudo original', 'Peça trocada', 'Não sei'];
+const app = document.getElementById('app');
+let CHAVE = '';
+try {
+  const q = new URLSearchParams(location.search).get('k');
+  if (q) { localStorage.setItem('chaveUsados', q.replace(/[^\w\-]/g, '')); history.replaceState(null, '', location.pathname); }
+  CHAVE = localStorage.getItem('chaveUsados') || '';
+} catch (e) {}
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+
+/* ---------- utilidades ---------- */
+function h(tag, at) {
+  const el = document.createElement(tag);
+  if (at) Object.keys(at).forEach(function (k) {
+    const v = at[k];
+    if (v === false || v == null) return;
+    if (k === 'class') el.className = v;
+    else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  });
+  for (let i = 2; i < arguments.length; i++) add(el, arguments[i]);
+  return el;
+}
+function add(el, c) {
+  if (c == null || c === false) return;
+  if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+  el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+}
+function espera(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function mb(n) { return (n / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
+function luhn(s) {
+  if (!/^\d{15}$/.test(s)) return false;
+  let soma = 0;
+  for (let i = 0; i < 15; i++) { let d = +s[14 - i]; if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; } soma += d; }
+  return soma % 10 === 0;
+}
+let toastT = null;
+function aviso(txt) {
+  const old = document.querySelector('.toast'); if (old) old.remove();
+  const t = h('div', { class: 'toast', role: 'status' }, txt);
+  document.body.appendChild(t);
+  clearTimeout(toastT); toastT = setTimeout(function () { t.remove(); }, 4500);
+}
+const CHECK = function (c, s) { const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); n.setAttribute('width', s || 16); n.setAttribute('height', s || 16); n.setAttribute('viewBox', '0 0 24 24'); n.setAttribute('fill', 'none'); n.setAttribute('stroke', c || 'currentColor'); n.setAttribute('stroke-width', '2.6'); n.setAttribute('stroke-linecap', 'round'); n.setAttribute('stroke-linejoin', 'round'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5'); n.appendChild(p); return n; };
+
+/* ---------- servidor ---------- */
+async function srv(acao, dados) {
+  const corpo = Object.assign({ acao: acao, k: CHAVE }, dados || {});
+  let j = null;
+  for (let t = 1; t <= 3 && !j; t++) {
+    try {
+      const resp = await fetch(API, { method: 'POST', body: JSON.stringify(corpo), redirect: 'follow' });
+      j = JSON.parse(await resp.text());
+    } catch (e) {
+      j = null;
+      if (t === 3) throw new Error('Sem conexão com o servidor. Verifique a internet e tente de novo.');
+      await espera(1200 * t);
+    }
+  }
+  if (!j.ok) { const er = new Error(j.erro || 'Erro no servidor.'); er.servidor = true; throw er; }
+  return j.dados;
+}
+
+/* ---------- estado ---------- */
+let E = novo();
+function novo() { return { tela: 'inicio', vend: lerVend(), itens: null, item: null, pedido: '', imei4: '', arqs: {}, ck: [false, false], vk: VIDEO_ITENS.map(function () { return false; }), jobAtual: null, concl: null, pin: '', catalogo: null, ad: null }; }
+function lerVend() { try { return localStorage.getItem('vendUsados') || ''; } catch (e) { return ''; } }
+const URLS = {};
+function miniatura(k) { if (URLS[k]) { try { URL.revokeObjectURL(URLS[k]); } catch (e) {} } URLS[k] = URL.createObjectURL(E.arqs[k]); return URLS[k]; }
+
+function ir(t) { E.tela = t; render(); window.scrollTo(0, 0); }
+function render() {
+  app.textContent = '';
+  const f = TELAS[E.tela] || TELAS.inicio;
+  app.appendChild(f());
+}
+function barra(titulo, direita, voltar) {
+  return h('div', { class: 'bar' },
+    voltar ? h('button', { type: 'button', onclick: voltar, 'aria-label': 'Voltar' }, '‹ Voltar') : h('b', null, titulo || 'Smart Soluções'),
+    h('span', null, direita == null ? E.vend : direita));
+}
+function passos(n, rotulo) {
+  const seg = h('div', { class: 'seg' });
+  for (let i = 1; i <= 5; i++) seg.appendChild(h('i', { class: i <= n ? 'on' : '' }));
+  return h('div', { class: 'steps' }, seg, h('small', null, 'Passo ' + n + ' de 5 · ' + rotulo));
+}
+function campo(rot, el, extra) { return h('div', null, h('label', null, rot), el, extra || null); }
+
+/* ---------- telas ---------- */
+const TELAS = {};
+
+TELAS.inicio = function () {
+  const g = function (t, sub, fn, sec) { return h('button', { type: 'button', class: 'btn' + (sec ? ' sec' : ''), style: 'flex-direction:column;align-items:flex-start;min-height:120px;padding:20px;gap:6px;text-align:left', onclick: fn }, h('span', { style: 'font-size:22px;font-weight:700' }, t), h('span', { style: 'font-size:15px;font-weight:400;line-height:21px;opacity:.85' }, sub)); };
+  return h('div', null, barra('Smart Soluções', ''),
+    h('div', { class: 'pg' },
+      h('div', null, h('h1', { style: 'font-size:26px;line-height:32px' }, 'Vendas de usados'), h('p', { class: 'sub', style: 'margin-top:6px;font-size:15px' }, 'O que você vai fazer agora?')),
+      g('Vendedor', 'Registrar o vídeo e as fotos da venda de um aparelho usado.', function () { ir(E.vend ? 'aparelho' : 'entrar'); }),
+      g('Administrativo', 'Cadastrar o aparelho que chegou. Pede o PIN do dono.', function () { ir('alogin'); }, true),
+      CHAVE ? null : h('p', { class: 'badmsg' }, 'Este celular ainda não foi liberado. Abra o link completo enviado pelo dono.')));
+};
+
+TELAS.entrar = function () {
+  const chips = VENDEDORES.map(function (n) {
+    return h('button', { type: 'button', class: 'chip nm' + (E.vend === n ? ' on' : ''), style: 'flex:none', onclick: function () { E.vend = n; try { localStorage.setItem('vendUsados', n); } catch (e) {} render(); } }, n);
+  });
+  return h('div', null, barra('Smart Soluções', '', function () { ir('inicio'); }),
+    h('div', { class: 'pg' },
+      h('div', null, h('h1', null, 'Registro de venda de usados'), h('p', { class: 'sub', style: 'margin-top:6px;font-size:15px' }, 'Escolha seu nome.')),
+      h('div', { class: 'grid3' }, chips),
+      h('div', { class: 'sp' }),
+      h('button', { type: 'button', class: 'btn', disabled: !E.vend, onclick: function () { ir('aparelho'); } }, 'Entrar')));
+};
+
+TELAS.aparelho = function () {
+  const lista = h('div', { class: 'list' });
+  const busca = h('input', { type: 'search', id: 'busca', placeholder: 'Código do Bling', autocomplete: 'off', enterkeyhint: 'search' });
+  const msgImei = h('div');
+  const pedido = h('input', { type: 'tel', inputmode: 'numeric', id: 'pedido', value: E.pedido, placeholder: 'Ex.: 48291' });
+  const imei = h('input', { type: 'tel', inputmode: 'numeric', maxlength: '4', id: 'imei4', value: E.imei4, placeholder: '4 números' });
+  const ir1 = h('button', { type: 'button', class: 'btn', onclick: function () { ir('video'); } }, 'Começar gravação');
+  function valida() {
+    E.pedido = pedido.value.replace(/\D/g, ''); E.imei4 = imei.value.replace(/\D/g, '').slice(0, 4);
+    ir1.disabled = !(E.item && E.pedido && E.imei4.length === 4);
+  }
+  function desenha(itens, erro) {
+    lista.textContent = '';
+    if (erro) { lista.appendChild(h('p', { class: 'badmsg' }, erro)); return; }
+    if (!itens) { lista.appendChild(h('p', { class: 'sub' }, 'Buscando aparelhos…')); return; }
+    if (!itens.length) { lista.appendChild(h('p', { class: 'sub' }, 'Nenhum aparelho em estoque com esse código. Confira o código do envelope.')); return; }
+    itens.forEach(function (it) {
+      const on = E.item && E.item.codigo === it.codigo;
+      lista.appendChild(h('button', { type: 'button', class: 'card' + (on ? ' on' : ''), onclick: function () { E.item = it; desenha(itens); valida(); } },
+        h('div', { class: 'dot' }), h('div', null, h('b', null, it.modelo + ' ' + it.cap + ' ' + it.cor), h('span', null, 'Cód. ' + it.codigo + (it.bateria ? ' · Bateria ' + it.bateria + '%' : '')))));
+    });
+  }
+  let tBusca = null;
+  async function carregar() {
+    desenha(null);
+    try { const r = await srv('buscar', { codigo: busca.value }); E.itens = r.itens; if (E.item && !r.itens.some(function (x) { return x.codigo === E.item.codigo; })) E.item = null; desenha(r.itens); }
+    catch (e) { desenha(null, e.message); }
+    valida();
+  }
+  busca.addEventListener('input', function () { clearTimeout(tBusca); tBusca = setTimeout(carregar, 450); });
+  pedido.addEventListener('input', valida);
+  imei.addEventListener('input', valida);
+  setTimeout(carregar, 0);
+  valida();
+  return h('div', null, barra(null, null, function () { ir('inicio'); }), passos(1, 'Escolher aparelho'),
+    h('div', { class: 'pg' },
+      campo('Código do envelope (Bling)', busca), lista,
+      campo('Nº do pedido de venda (Bling)', pedido),
+      campo('Confirme os 4 últimos dígitos do IMEI no aparelho', imei, msgImei),
+      h('div', { class: 'sp' }), ir1));
+};
+
+TELAS.video = function () {
+  const f = E.arqs.video;
+  const info = h('p', { class: f ? 'okmsg' : 'sub' }, f ? [CHECK(null, 16), 'Vídeo pronto · ' + mb(f.size)] : 'Nenhum vídeo gravado.');
+  const inp = h('input', { type: 'file', accept: 'video/*', capture: 'environment', hidden: true });
+  inp.addEventListener('change', function () { if (inp.files[0]) { E.arqs.video = inp.files[0]; render(); } });
+  const itens = VIDEO_ITENS.map(function (t, i) {
+    const c = h('input', { type: 'checkbox' }); c.checked = E.vk[i]; c.addEventListener('change', function () { E.vk[i] = c.checked; });
+    return h('label', { class: 'it', style: 'margin:0' }, c, t);
+  });
+  return h('div', null, barra('Pedido ' + E.pedido, null, function () { ir('aparelho'); }), passos(2, 'Gravar o vídeo'),
+    h('div', { class: 'pg' },
+      h('div', null, h('h1', null, 'Grave um vídeo do aparelho'), h('p', { class: 'sub', style: 'margin-top:4px' }, 'Mostre cada item abaixo, sem cortar. Gire devagar e incline contra a luz para ver riscos.')),
+      h('div', { class: 'box', style: 'padding:14px' }, h('div', { class: 'list' }, itens)),
+      inp, info,
+      h('div', { class: 'sp' }),
+      h('button', { type: 'button', class: f ? 'btn sec' : 'btn', onclick: function () { inp.click(); } }, f ? 'Gravar de novo' : 'Gravar vídeo'),
+      h('button', { type: 'button', class: 'btn', disabled: !f, onclick: function () { ir('fotos'); } }, 'Continuar: fotos')));
+};
+
+TELAS.fotos = function () {
+  const feitas = FOTOS.filter(function (x) { return E.arqs[x[0]]; }).length;
+  const tiles = FOTOS.map(function (x) {
+    const k = x[0], f = E.arqs[k];
+    const inp = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true });
+    inp.addEventListener('change', function () { if (inp.files[0]) { E.arqs[k] = inp.files[0]; render(); } });
+    return h('button', { type: 'button', class: 'tile' + (f ? ' done' : ''), onclick: function () { inp.click(); } }, inp, f ? h('img', { src: miniatura(k), alt: '' }) : null, h('b', null, x[1]), h('em', null, f ? 'Feita · toque para refazer' : 'Fazer agora'));
+  });
+  const prox = FOTOS.filter(function (x) { return !E.arqs[x[0]]; })[0];
+  return h('div', null, barra('Pedido ' + E.pedido, null, function () { ir('video'); }), passos(3, 'Fotos obrigatórias'),
+    h('div', { class: 'pg' },
+      h('div', null, h('div', { style: 'font-size:20px;font-weight:700' }, feitas + ' de ' + FOTOS.length + ' fotos feitas'), h('p', { class: 'sub', style: 'margin-top:4px' }, feitas === FOTOS.length ? 'Todas as fotos obrigatórias foram feitas.' : 'As que faltam são obrigatórias.')),
+      h('div', { class: 'grid2' }, tiles),
+      h('div', { class: 'sp' }),
+      h('button', { type: 'button', class: 'btn', disabled: feitas < FOTOS.length, onclick: function () { ir('termo'); } }, 'Continuar: termo assinado')));
+};
+
+TELAS.termo = function () {
+  const pag = function (n) {
+    const k = 'termo-' + n, f = E.arqs[k];
+    const inp = h('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true });
+    inp.addEventListener('change', function () { if (inp.files[0]) { E.arqs[k] = inp.files[0]; render(); } });
+    return h('button', { type: 'button', class: 'paper' + (f ? ' done' : ''), onclick: function () { inp.click(); } }, inp, f ? h('img', { src: miniatura(k), alt: 'Página ' + n }) : null, h('span', null, f ? 'Página ' + n + ' feita · toque para refazer' : 'Fotografar página ' + n));
+  };
+  const c = function (i, t) { const x = h('input', { type: 'checkbox' }); x.checked = E.ck[i]; x.addEventListener('change', function () { E.ck[i] = x.checked; render(); }); return h('label', { class: 'chk' }, x, t); };
+  const ok = E.arqs['termo-1'] && E.arqs['termo-2'] && E.ck[0] && E.ck[1];
+  return h('div', null, barra('Pedido ' + E.pedido, null, function () { ir('fotos'); }), passos(4, 'Termo assinado'),
+    h('div', { class: 'pg' },
+      h('div', null, h('div', { style: 'font-size:20px;font-weight:700' }, 'Fotografe o termo assinado'), h('p', { class: 'sub', style: 'margin-top:4px' }, 'Só depois que o cliente assinar. Uma foto por página, folha inteira, sem sombra.')),
+      h('div', { class: 'grid2' }, pag(1), pag(2)),
+      h('div', { style: 'background:var(--l);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px' }, c(0, 'Nº do pedido e rubrica do cliente aparecem na página 1'), c(1, 'Quatro assinaturas aparecem na página 2')),
+      h('div', { class: 'sp' }),
+      h('button', { type: 'button', class: 'btn', disabled: !ok, onclick: function () { ir('revisar'); } }, 'Continuar: revisar e enviar')));
+};
+
+TELAS.revisar = function () {
+  const v = E.arqs.video;
+  const j = E.jobAtual ? jobs.filter(function (x) { return x.id === E.jobAtual; })[0] : null;
+  const prog = h('div', { id: 'revProg', style: j ? '' : 'display:none', class: 'list' },
+    h('div', { style: 'display:flex;justify-content:space-between;font-size:14px;font-weight:600' }, h('span', { id: 'revTxt' }, 'Enviando para o Drive'), h('span', { id: 'revPct' }, '0%')),
+    h('div', { class: 'prog' }, h('i', { id: 'revBar' })),
+    h('p', { class: 'sub', id: 'revNota' }, 'Mantenha esta tela aberta até terminar.'));
+  const nome = E.item.modelo + ' ' + E.item.cap + ' ' + E.item.cor;
+  return h('div', null, barra('Pedido ' + E.pedido, null, j ? null : function () { ir('termo'); }), passos(5, 'Revisar e enviar'),
+    h('div', { class: 'pg' },
+      h('div', { class: 'box' },
+        h('div', { class: 'row' }, h('span', null, 'Aparelho'), h('span', null, nome)),
+        h('div', { class: 'row' }, h('span', null, 'Pedido'), h('span', null, E.pedido)),
+        h('div', { class: 'row' }, h('span', null, 'Vendedor'), h('span', null, E.vend)),
+        h('div', { class: 'row' }, h('span', null, 'Vídeo'), h('span', null, v ? mb(v.size) : '—')),
+        h('div', { class: 'row' }, h('span', null, 'Fotos'), h('span', null, FOTOS.length + ' de ' + FOTOS.length)),
+        h('div', { class: 'row' }, h('span', null, 'Termo assinado'), h('span', null, '2 páginas')),
+        h('div', { class: 'row' }, h('span', null, 'Pasta no Drive'), h('span', null, 'Pedido ' + E.pedido + ' - IMEI'))),
+      prog, h('div', { class: 'sp' }),
+      h('button', { type: 'button', id: 'btnEnviar', class: 'btn', disabled: !!j, onclick: enviarRegistro }, 'Enviar registro'),
+      j ? h('button', { type: 'button', class: 'btn sec', onclick: function () { E = Object.assign(novo(), { vend: E.vend }); ir('inicio'); } }, 'Voltar ao início (o envio continua)') : null));
+};
+
+TELAS.concluido = function () {
+  const r = E.concl || {};
+  return h('div', null, barra(),
+    h('div', { class: 'pg', style: 'padding-top:28px' },
+      h('div', { style: 'display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center' },
+        h('div', { style: 'width:72px;height:72px;border-radius:36px;background:#E3F4EA;display:flex;align-items:center;justify-content:center;color:var(--ok)' }, CHECK(null, 38)),
+        h('h1', { style: 'font-size:24px' }, 'Registro enviado'),
+        h('p', { class: 'sub', style: 'font-size:15px;line-height:22px' }, 'Vídeo, fotos e termo do pedido ' + (r.pedido || '') + ' estão na pasta da empresa.')),
+      h('div', { class: 'box' },
+        h('div', { class: 'row' }, h('span', null, 'Registrado em'), h('span', null, r.registradoEm || '')),
+        h('div', { class: 'row' }, h('span', null, 'Hora registrada por'), h('span', null, 'servidor da Google')),
+        h('div', { class: 'row' }, h('span', null, 'Arquivos'), h('span', null, (r.arquivos || '') + ' (vídeo, ' + FOTOS.length + ' fotos, termo)')),
+        h('div', { class: 'row' }, h('span', null, 'Status do aparelho'), h('span', null, 'Vendido')),
+        h('div', { class: 'row' }, h('span', null, 'Código de verificação'), h('span', { style: 'font-family:ui-monospace,monospace' }, r.codigoVerif || ''))),
+      h('p', { class: 'sub' }, 'Guarde o termo impresso e assinado. A foto não substitui o papel.'),
+      h('div', { class: 'sp' }),
+      h('button', { type: 'button', class: 'btn', onclick: function () { E = Object.assign(novo(), { vend: E.vend }); ir('aparelho'); } }, 'Novo registro'),
+      h('button', { type: 'button', class: 'btn sec', onclick: function () { E = Object.assign(novo(), { vend: E.vend }); ir('inicio'); } }, 'Sair')));
+};
+
+/* ---------- administrativo ---------- */
+TELAS.alogin = function () {
+  const pin = h('input', { type: 'password', id: 'pin', autocomplete: 'off', placeholder: 'PIN do dono' });
+  const msg = h('p', { class: 'badmsg' });
+  const b = h('button', { type: 'button', class: 'btn', onclick: entrar }, 'Entrar');
+  async function entrar() {
+    msg.textContent = ''; b.disabled = true;
+    try { await srv('admin_entrar', { pin: pin.value }); E.pin = pin.value; try { E.catalogo = await srv('catalogo'); localStorage.setItem('catalogoUsados', JSON.stringify(E.catalogo)); } catch (e) { try { E.catalogo = JSON.parse(localStorage.getItem('catalogoUsados') || 'null'); } catch (e2) {} } E.ad = { codigo: '', modelo: '', cor: '', corLivre: false, cap: '', imei1: '', imei2: '', bateria: '', serie: '', orig: 'Tudo original' }; ir('acad'); }
+    catch (e) { msg.textContent = e.message; b.disabled = false; }
+  }
+  pin.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') entrar(); });
+  return h('div', null, barra('Administrativo', '', function () { ir('inicio'); }),
+    h('div', { class: 'pg' }, h('div', null, h('h1', null, 'Área do dono'), h('p', { class: 'sub', style: 'margin-top:6px;font-size:15px' }, 'Digite o PIN para cadastrar aparelhos.')), campo('PIN', pin), msg, h('div', { class: 'sp' }), b));
+};
+
+TELAS.acad = function () {
+  const A = E.ad, C = E.catalogo || { modelos: [], cores: {}, armazenamentos: [] };
+  const sel = h('select', { id: 'mod' }, h('option', { value: '' }, 'Escolha o modelo'), C.modelos.map(function (m) { return h('option', { value: m }, m); }));
+  sel.value = A.modelo;
+  sel.addEventListener('change', function () { A.modelo = sel.value; A.cor = ''; A.corLivre = false; salvaCampos(); render(); });
+  const cod = h('input', { type: 'text', id: 'cod', value: A.codigo, placeholder: 'Código do produto no Bling', autocomplete: 'off' });
+  const i1 = h('input', { type: 'tel', inputmode: 'numeric', id: 'i1', value: A.imei1, maxlength: '15', placeholder: '15 números' });
+  const i2 = h('input', { type: 'tel', inputmode: 'numeric', id: 'i2', value: A.imei2, maxlength: '15', placeholder: '15 números' });
+  const bat = h('input', { type: 'tel', inputmode: 'numeric', id: 'bat', value: A.bateria, maxlength: '3', placeholder: '87' });
+  const ser = h('input', { type: 'text', id: 'ser', value: A.serie, autocapitalize: 'characters', autocomplete: 'off' });
+  const m1 = h('div'), msg = h('p', { class: 'badmsg' });
+  const salvar = h('button', { type: 'button', class: 'btn', onclick: enviar }, 'Salvar e colocar em estoque');
+  function salvaCampos() { A.codigo = cod.value.trim(); A.imei1 = i1.value.replace(/\D/g, ''); A.imei2 = i2.value.replace(/\D/g, ''); A.bateria = bat.value.replace(/\D/g, ''); A.serie = ser.value.trim().toUpperCase(); }
+  function status() {
+    salvaCampos(); m1.textContent = '';
+    if (A.imei1.length === 15) m1.appendChild(luhn(A.imei1) ? h('div', { class: 'okmsg' }, CHECK(null, 16), 'IMEI confere') : h('div', { class: 'badmsg' }, 'IMEI inválido. Confira os números.'));
+    else if (A.imei1) m1.appendChild(h('div', { class: 'sub' }, A.imei1.length + ' de 15 números'));
+  }
+  [cod, i1, i2, bat, ser].forEach(function (x) { x.addEventListener('input', status); });
+  status();
+  const cores = (C.cores[A.modelo] || []).concat(['Outra cor']);
+  const coresEl = h('div', { class: 'chips' }, A.modelo ? cores.map(function (c) {
+    const outra = c === 'Outra cor', on = outra ? A.corLivre : (!A.corLivre && A.cor === c);
+    return h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), onclick: function () { salvaCampos(); if (outra) { A.corLivre = true; A.cor = ''; } else { A.corLivre = false; A.cor = c; } render(); } }, c);
+  }) : h('p', { class: 'sub' }, 'Escolha o modelo para ver as cores.'));
+  const livre = A.corLivre ? h('input', { type: 'text', id: 'corlivre', value: A.cor, placeholder: 'Digite a cor', style: 'margin-top:8px' }) : null;
+  if (livre) livre.addEventListener('input', function () { A.cor = livre.value.trim(); });
+  const arms = h('div', { class: 'chips' }, (C.armazenamentos.length ? C.armazenamentos : ['64 GB', '128 GB', '256 GB', '512 GB', '1 TB']).filter(function (x) { return x !== '2 TB'; }).map(function (c) {
+    return h('button', { type: 'button', class: 'chip f' + (A.cap === c ? ' on' : ''), onclick: function () { salvaCampos(); A.cap = c; render(); } }, c);
+  }));
+  const orig = h('div', { class: 'chips' }, ORIGINAIS.map(function (o) { return h('button', { type: 'button', class: 'chip w' + (A.orig === o ? ' on' : ''), onclick: function () { salvaCampos(); A.orig = o; render(); } }, o); }));
+  async function enviar() {
+    salvaCampos(); msg.textContent = '';
+    if (A.modelo && A.corLivre && livre) A.cor = livre.value.trim();
+    salvar.disabled = true; salvar.textContent = 'Salvando…';
+    try {
+      const r = await srv('admin_cadastrar', { pin: E.pin, d: { codigo: A.codigo, modelo: A.modelo, cor: A.cor, cap: A.cap, imei1: A.imei1, imei2: A.imei2, bateria: A.bateria, serie: A.serie, originais: A.orig } });
+      E.aok = { r: r, modelo: A.modelo, cor: A.cor, cap: A.cap, codigo: A.codigo };
+      ir('aok');
+    } catch (e) { msg.textContent = e.message; salvar.disabled = false; salvar.textContent = 'Salvar e colocar em estoque'; }
+  }
+  return h('div', null, barra('Administrativo', 'Dono', function () { E.pin = ''; ir('inicio'); }),
+    h('div', { class: 'pg', style: 'gap:12px' },
+      h('h1', { style: 'font-size:20px' }, 'Cadastrar aparelho'),
+      campo('Código Bling (produto)', cod),
+      campo('Modelo', sel),
+      h('div', null, h('label', null, 'Cor'), coresEl, livre),
+      h('div', null, h('label', null, 'Armazenamento'), arms),
+      campo('IMEI 1', i1, m1),
+      h('div', { class: 'grid2' }, campo('IMEI 2 (se houver)', i2), campo('Bateria (%)', bat)),
+      campo('Nº de série', ser),
+      h('div', null, h('label', null, 'Peças originais'), orig),
+      msg, h('div', { class: 'sp' }), salvar));
+};
+
+TELAS.aok = function () {
+  const a = E.aok;
+  return h('div', null, barra('Administrativo', 'Dono'),
+    h('div', { class: 'pg', style: 'padding-top:28px' },
+      h('div', { style: 'display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center' },
+        h('div', { style: 'width:72px;height:72px;border-radius:36px;background:#E3F4EA;display:flex;align-items:center;justify-content:center;color:var(--ok)' }, CHECK(null, 38)),
+        h('h1', { style: 'font-size:24px' }, 'Aparelho em estoque'),
+        h('p', { class: 'sub', style: 'font-size:15px' }, a.modelo + ' ' + a.cap + ' ' + a.cor + ' · Cód. ' + a.codigo)),
+      a.r.termoUrl ? h('a', { class: 'btn', href: a.r.termoUrl, target: '_blank', rel: 'noopener' }, 'Abrir o termo para imprimir') : null,
+      a.r.aviso ? h('p', { class: 'badmsg' }, a.r.aviso) : h('p', { class: 'sub' }, 'O termo já foi preenchido com os dados do aparelho. Só falta o nº do pedido, que fica em branco para a vendedora escrever.'),
+      h('div', { class: 'sp' }),
+      h('button', { type: 'button', class: 'btn', onclick: function () { E.ad = { codigo: '', modelo: '', cor: '', corLivre: false, cap: '', imei1: '', imei2: '', bateria: '', serie: '', orig: 'Tudo original' }; ir('acad'); } }, 'Cadastrar outro aparelho'),
+      h('button', { type: 'button', class: 'btn sec', onclick: function () { E.pin = ''; ir('inicio'); } }, 'Sair')));
+};
+
+/* ---------- envio de arquivos direto para o Google Drive ---------- */
+function enviarParte(url, blob, inicio, total, aoProgredir) {
+  return new Promise(function (res, rej) {
+    const x = new XMLHttpRequest();
+    x.open('PUT', url);
+    x.setRequestHeader('Content-Range', 'bytes ' + inicio + '-' + (inicio + blob.size - 1) + '/' + total);
+    let vigia;
+    const arma = function () { clearTimeout(vigia); vigia = setTimeout(function () { try { x.abort(); } catch (e) {} }, 90000); };
+    x.upload.onprogress = function (ev) { arma(); if (ev.lengthComputable) aoProgredir(ev.loaded); };
+    x.onload = function () {
+      if (x.status === 200 || x.status === 201) { let id = ''; try { id = JSON.parse(x.responseText).id; } catch (e) {} res({ pronto: true, id: id }); }
+      else if (x.status === 308) res({ pronto: false });
+      else rej(new Error('Falha ao enviar (' + x.status + ').'));
+    };
+    x.onerror = function () { rej(new Error('Conexão interrompida durante o envio.')); };
+    x.onabort = function () { rej(new Error('Envio parado (sem progresso). Tentando de novo.')); };
+    x.onloadend = function () { clearTimeout(vigia); };
+    arma(); x.send(blob);
+  });
+}
+async function enviarArquivo(file, j, tipo, progresso) {
+  const ini = await srv('iniciar', { codigo: j.codigo, pedido: j.pedido, imei4: j.imei4, vendedor: j.vend, tipo: tipo, mime: file.type || 'application/octet-stream', tamanho: file.size, origem: location.origin, gravado: file.lastModified || 0 });
+  let inicio = 0, id = '';
+  while (inicio < file.size) {
+    const fim = Math.min(inicio + CHUNK, file.size), parte = file.slice(inicio, fim);
+    let r;
+    for (let t = 1; ; t++) {
+      try { r = await enviarParte(ini.sessionUrl, parte, inicio, file.size, function (feito) { progresso(inicio + feito); }); break; }
+      catch (e) { if (t >= 4) throw e; await espera(1500 * t); }
+    }
+    inicio = fim; progresso(inicio);
+    if (r.pronto) { id = r.id; break; }
+  }
+  if (!id) { const l = await srv('localizar', { codigo: j.codigo, pedido: j.pedido, nomeArq: ini.nome }); id = l.id; }
+  if (!id) throw new Error('Não foi possível confirmar o envio de "' + tipo + '".');
+  return id;
+}
+
+/* ---------- fila (guarda no celular até terminar de enviar) ---------- */
+const fMem = { jobs: {}, files: {} };
+let fdb = null, jobs = [], filaRodando = false, wake = null, painelAberto = false;
+function idbAbrir() {
+  return new Promise(function (res) {
+    if (!window.indexedDB) return res(null);
+    let rq; try { rq = indexedDB.open('smartUsados', 1); } catch (e) { return res(null); }
+    rq.onupgradeneeded = function () { rq.result.createObjectStore('jobs', { keyPath: 'id' }); rq.result.createObjectStore('files'); };
+    rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { res(null); };
+  });
+}
+function idbOp(store, modo, fn) {
+  return new Promise(function (res, rej) {
+    let r; try { const tx = fdb.transaction(store, modo); r = fn(tx.objectStore(store)); tx.oncomplete = function () { res(r && r.result); }; tx.onerror = tx.onabort = function () { rej(tx.error || new Error('Falha ao gravar no celular.')); }; } catch (e) { rej(e); }
+  });
+}
+function fPutFile(k, f) { return fdb ? idbOp('files', 'readwrite', function (s) { return s.put(f, k); }) : Promise.resolve(void (fMem.files[k] = f)); }
+function fGetFile(k) { return fdb ? idbOp('files', 'readonly', function (s) { return s.get(k); }) : Promise.resolve(fMem.files[k]); }
+function fPutJob(j) { const c = JSON.parse(JSON.stringify(j)); return fdb ? idbOp('jobs', 'readwrite', function (s) { return s.put(c); }) : Promise.resolve(void (fMem.jobs[j.id] = c)); }
+async function fDelJob(j) {
+  for (let i = 0; i < j.arq.length; i++) { try { if (fdb) await idbOp('files', 'readwrite', function (s) { return s.delete(j.id + ':' + i); }); else delete fMem.files[j.id + ':' + i]; } catch (e) {} }
+  if (fdb) await idbOp('jobs', 'readwrite', function (s) { return s.delete(j.id); }); else delete fMem.jobs[j.id];
+}
+async function enviarRegistro() {
+  const btn = document.getElementById('btnEnviar'); btn.disabled = true;
+  const lista = [['video', E.arqs.video]].concat(FOTOS.map(function (x) { return [x[0], E.arqs[x[0]]]; })).concat([['termo-pagina-1', E.arqs['termo-1']], ['termo-pagina-2', E.arqs['termo-2']]]);
+  const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+  const j = { id: id, vend: E.vend, codigo: E.item.codigo, pedido: E.pedido, imei4: E.imei4, modelo: E.item.modelo, estado: 'espera', erro: '', tent: 0, prox: 0, pct: 0, criado: Date.now(),
+    arq: lista.map(function (a) { return { t: a[0], tam: a[1].size, drive: '' }; }) };
+  try {
+    for (let i = 0; i < lista.length; i++) await fPutFile(id + ':' + i, lista[i][1]);
+    await fPutJob(j);
+  } catch (e) { try { await fDelJob(j); } catch (e2) {} btn.disabled = false; aviso('Não foi possível guardar o registro no celular (pouco espaço?). Libere espaço e tente de novo.'); return; }
+  jobs.push(j); E.jobAtual = id; render(); filaRodar();
+}
+async function querTela() { try { if (navigator.wakeLock && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', function () { wake = null; }); } } catch (e) {} }
+function soltarTela() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
+async function filaExecutar(j) {
+  j.estado = 'enviando'; filaUI();
+  const total = j.arq.reduce(function (s, a) { return s + a.tam; }, 0) || 1; let base = 0;
+  for (let i = 0; i < j.arq.length; i++) {
+    const a = j.arq[i];
+    if (a.drive) { base += a.tam; continue; }
+    const f = await fGetFile(j.id + ':' + i);
+    if (!f) throw new Error('Arquivo não encontrado no celular.');
+    const b0 = base;
+    a.drive = await enviarArquivo(f, j, a.t, function (feito) { j.pct = Math.min(99, Math.round((b0 + feito) * 100 / total)); filaUI(); });
+    base += a.tam; await fPutJob(j);
+  }
+  j.pct = 100; filaUI();
+  const r = await srv('finalizar', { codigo: j.codigo, pedido: j.pedido, vendedor: j.vend, ids: j.arq.map(function (a) { return { tipo: a.t, id: a.drive }; }) });
+  await fDelJob(j); jobs = jobs.filter(function (x) { return x !== j; });
+  try { localStorage.setItem('ultimoEnvioUsados', 'Pedido ' + j.pedido); } catch (e) {}
+  if (E.jobAtual === j.id) { E.concl = Object.assign({ pedido: j.pedido }, r); E.jobAtual = null; ir('concluido'); }
+}
+function filaFalha(j, e) {
+  j.pct = 0; j.erro = e.message || 'Erro'; j.tent = (j.tent || 0) + 1;
+  const fatal = /Já existe|acesso inválido|não encontrado no celular|não conferem|Aparelho não encontrado|Faltam|Falta |fora da pasta/i.test(j.erro) || (e.servidor && j.tent >= 5);
+  j.estado = fatal ? 'parado' : 'erro';
+  j.prox = Date.now() + Math.min(60000, 5000 * Math.pow(2, j.tent - 1));
+  fPutJob(j).catch(function () {});
+}
+async function filaRodar() {
+  if (filaRodando) return; filaRodando = true; querTela();
+  try {
+    for (;;) {
+      const pend = jobs.filter(function (x) { return x.estado !== 'parado'; });
+      if (!pend.length) break;
+      const j = pend.filter(function (x) { return x.prox <= Date.now(); })[0];
+      if (!j) { await espera(1000); filaUI(); continue; }
+      try { await filaExecutar(j); } catch (e) { filaFalha(j, e); }
+      filaUI();
+    }
+  } finally { filaRodando = false; soltarTela(); filaUI(); }
+}
+function filaAcordar() { jobs.forEach(function (j) { if (j.estado === 'erro') j.prox = 0; }); if (jobs.length) { filaRodar(); querTela(); } }
+window.addEventListener('online', filaAcordar);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) filaAcordar(); });
+
+function filaUI() {
+  window.onbeforeunload = jobs.length ? function () { return 'Há envios em andamento.'; } : null;
+  const bar = document.getElementById('fila');
+  let ult = ''; try { ult = localStorage.getItem('ultimoEnvioUsados') || ''; } catch (e) {}
+  const parados = jobs.filter(function (j) { return j.estado === 'parado'; }).length;
+  const ativos = jobs.filter(function (j) { return j.estado !== 'parado'; });
+  bar.textContent = ''; bar.className = '';
+  const j0 = ativos.filter(function (x) { return x.estado === 'enviando'; })[0];
+  /* atualiza a tela de revisão, se aberta */
+  const jt = E.jobAtual ? jobs.filter(function (x) { return x.id === E.jobAtual; })[0] : null;
+  if (jt && document.getElementById('revPct')) {
+    document.getElementById('revPct').textContent = jt.pct + '%'; document.getElementById('revBar').style.width = jt.pct + '%';
+    document.getElementById('revTxt').textContent = jt.estado === 'parado' ? 'Envio parado' : jt.estado === 'erro' ? 'Tentando de novo…' : 'Enviando para o Drive';
+    document.getElementById('revNota').textContent = jt.erro && jt.estado !== 'enviando' ? jt.erro : 'Mantenha esta tela aberta até terminar.';
+  }
+  if (!jobs.length) { if (!ult) return; bar.classList.add('on', 'ok'); bar.appendChild(h('span', null, '✅ Tudo enviado · último: ' + ult)); return; }
+  bar.classList.add('on');
+  if (parados && !ativos.length) { bar.classList.add('at'); bar.appendChild(h('span', null, '⚠️ ' + parados + (parados === 1 ? ' envio precisa' : ' envios precisam') + ' de atenção · toque aqui')); }
+  else {
+    bar.appendChild(h('span', null, j0 ? '📤 Enviando pedido ' + j0.pedido + ' · ' + j0.pct + '%' + (ativos.length > 1 ? ' · +' + (ativos.length - 1) + ' na fila' : '') : '⏳ Tentando de novo… ' + ativos.length + ' na fila'));
+    bar.appendChild(h('span', { class: 'p' }, h('i', { style: 'width:' + (j0 ? j0.pct : 0) + '%' })));
+  }
+}
+document.getElementById('fila').addEventListener('click', function () {
+  if (!jobs.length) return;
+  const ov = h('div', { class: 'ov', onclick: function (ev) { if (ev.target === ov) ov.remove(); } });
+  const box = h('div', null, h('h1', { style: 'font-size:18px' }, 'Fila de envio'));
+  jobs.forEach(function (j) {
+    box.appendChild(h('div', { class: 'box', style: 'padding:12px 14px' },
+      h('div', { style: 'font-weight:600' }, 'Pedido ' + j.pedido + ' · ' + j.modelo), h('div', { class: 'sub' }, (j.estado === 'parado' ? 'Parado: ' : j.estado === 'erro' ? 'Vai tentar de novo: ' : j.estado === 'enviando' ? 'Enviando ' + j.pct + '%' : 'Na espera') + (j.erro && j.estado !== 'enviando' ? j.erro : '')),
+      h('div', { class: 'grid2', style: 'margin-top:10px' },
+        h('button', { type: 'button', class: 'btn sec', style: 'min-height:44px', onclick: function () { j.estado = 'erro'; j.prox = 0; j.tent = 0; ov.remove(); filaRodar(); } }, 'Tentar agora'),
+        h('button', { type: 'button', class: 'btn sec', style: 'min-height:44px;color:var(--red);border-color:var(--red)', onclick: function () { if (confirm('Descartar este envio? As fotos e o vídeo guardados no celular serão apagados do app.')) { jobs = jobs.filter(function (x) { return x !== j; }); fDelJob(j).catch(function () {}); ov.remove(); filaUI(); } } }, 'Descartar'))));
+  });
+  box.appendChild(h('button', { type: 'button', class: 'btn', onclick: function () { ov.remove(); } }, 'Fechar'));
+  ov.appendChild(box); document.body.appendChild(ov);
+});
+
+/* ---------- início ---------- */
+(async function () {
+  fdb = await idbAbrir();
+  if (fdb) {
+    try {
+      const todos = await idbOp('jobs', 'readonly', function (s) { return s.getAll(); });
+      (todos || []).forEach(function (j) { j.estado = 'espera'; j.prox = 0; j.pct = 0; jobs.push(j); });
+    } catch (e) {}
+  }
+  render(); filaUI();
+  if (jobs.length) filaRodar();
+})();
+})();
+</script>
+</body>
+</html>
