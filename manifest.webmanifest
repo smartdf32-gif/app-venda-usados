@@ -1,0 +1,20 @@
+{
+  "name": "Vendas de Usados - Smart Soluções",
+  "short_name": "Usados",
+  "description": "Registro de vídeo, fotos e termo na venda de aparelhos usados",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F2A5C",
+  "theme_color": "#0F2A5C",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
